@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nutricao-de-bolso"
+version = "1.0.0"
+description = "Assistente de nutrição com um LLM local (Ollama) e RAG sobre dados nutricionais da USDA."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "faiss-cpu>=1.8",
+    "ollama>=0.4",
+    "pandas>=2.1",
+    "scikit-learn>=1.4",
+    "streamlit>=1.37",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+nutricao-de-bolso = "nutricao_de_bolso.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["nutricao_de_bolso*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
